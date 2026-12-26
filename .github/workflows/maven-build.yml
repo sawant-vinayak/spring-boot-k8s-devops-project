@@ -28,3 +28,9 @@ jobs:
 
       - name: Build and Test Application
         run: mvn clean package
+
+      - name: Upload JAR Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: maven-build-artifact
+          path: target/*.jar
