@@ -29,8 +29,6 @@ jobs:
       - name: Build and Test Application
         run: mvn clean package
 
-     
-        with:
           name: maven-build-artifact
           path: target/*.jar
           if-no-files-found: error
