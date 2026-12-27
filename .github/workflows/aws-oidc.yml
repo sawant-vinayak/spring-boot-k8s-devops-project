@@ -1,0 +1,23 @@
+name: AWS OIDC Integration
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+jobs:
+  AWS-OIDC-Demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure AWS Credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/GitHubActionsOIDCRole
+          aws-region: ap-south-1
+          role-session-name: GitHubActionsOIDC
+          role-duration-seconds: 900
+
+      - name: Verify AWS Authentication
+        run: aws sts get-caller-identity
